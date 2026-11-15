@@ -1,0 +1,28 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "week-calendar/strip",
+	"title": "Kalendarium",
+	"category": "widgets",
+	"icon": "calendar-alt",
+	"description": "Bieżący tydzień z liczbą wydarzeń Pie Calendar na każdy dzień.",
+	"keywords": [ "kalendarz", "wydarzenia", "tydzień" ],
+	"attributes": {
+		"title": { "type": "string", "default": "Kalendarium" },
+		"targetUrl": { "type": "string", "default": "" },
+		"passDate": { "type": "boolean", "default": true },
+		"weekStartsOn": { "type": "number", "default": 0 },
+		"accentColor": { "type": "string", "default": "" },
+		"todayColor": { "type": "string", "default": "" }
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ],
+		"color": { "text": true, "background": true },
+		"typography": { "fontSize": true, "lineHeight": true },
+		"spacing": { "margin": true, "padding": true }
+	},
+	"editorScript": "file:./editor.js",
+	"viewScript": "file:./view.js",
+	"style": "file:./style.css"
+}
