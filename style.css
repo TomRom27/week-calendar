@@ -72,3 +72,90 @@ a.wkcal__day:focus-visible .wkcal__num {
 	font-weight: 600;
 	line-height: 1.4em;
 }
+
+/* Today's events under the week strip */
+
+.wkcal__today {
+	border: 1px solid var(--wkcal-line);
+	border-top: 0;
+	padding: 0 0.8em 0.5em;
+}
+
+.wkcal__today[hidden] {
+	display: none;
+}
+
+.wkcal__today-head {
+	margin: 0 -0.8em 0.2em;
+	padding: 0.35em 0.8em;
+	background: var(--wkcal-today-bg);
+	font-size: 0.75em;
+	font-weight: 500;
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+}
+
+.wkcal__events {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.wkcal__event {
+	margin: 0;
+	padding: 0;
+}
+
+.wkcal__event + .wkcal__event {
+	border-top: 1px dashed var(--wkcal-line);
+}
+
+.wkcal__event a {
+	display: flex;
+	gap: 0.8em;
+	align-items: baseline;
+	padding: 0.4em 0;
+	color: inherit;
+	text-decoration: none;
+}
+
+.wkcal__event a:hover .wkcal__event-title,
+.wkcal__event a:focus-visible .wkcal__event-title {
+	text-decoration: underline;
+}
+
+.wkcal__time {
+	flex: 0 0 6.4em;
+	font-size: 0.85em;
+	font-weight: 600;
+	color: var(--wkcal-accent);
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+
+.wkcal__event-title {
+	display: -webkit-box;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+}
+
+.wkcal__more {
+	display: inline-block;
+	padding: 0.2em 0;
+	font-size: 0.85em;
+	font-weight: 500;
+	color: var(--wkcal-accent);
+	text-decoration: none;
+}
+
+a.wkcal__more:hover,
+a.wkcal__more:focus-visible {
+	text-decoration: underline;
+}
+
+.wkcal__empty {
+	margin: 0.3em 0 0.1em;
+	font-size: 0.9em;
+	opacity: 0.75;
+}

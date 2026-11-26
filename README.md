@@ -1,6 +1,6 @@
 # Week Calendar
 
-A small WordPress plugin that adds a **"Kalendarium" block**: a one-row strip with the current week, where every day shows the number of [Pie Calendar](https://wordpress.org/plugins/pie-calendar/) events. Clicking a day opens a configured page (usually the page with the full calendar).
+A small WordPress plugin that adds a **"Kalendarium" block**: a one-row strip with the current week, where every day shows the number of [Pie Calendar](https://wordpress.org/plugins/pie-calendar/) events, with today's events listed below (time and title). Clicking a day opens a configured page (usually the page with the full calendar).
 
 The user interface is in Polish; code, identifiers and query parameters are in English.
 
@@ -15,7 +15,8 @@ The user interface is in Polish; code, identifiers and query parameters are in E
 - Events are read directly from post meta written by Pie Calendar: `_piecal_is_event`, `_piecal_start_date`, `_piecal_end_date`. Only published posts of type `post` are considered. Recurring events (Pie Calendar Pro) are not supported.
 - An event is counted on every day it spans, from its start day to its end day.
 - Query results are cached in a transient and invalidated whenever a post or its Pie Calendar meta changes.
-- "Today" is marked again in the browser (`view.js`), so the highlight stays correct with full-page caching.
+- Under the strip, up to N of today's events are listed with their time (`7:00–7:45`) and title, linking to the post; with more events a "+N więcej" link leads to the target page for that day. All-day events show no time.
+- Lists for all seven days are rendered and hidden; `view.js` shows the one for the visitor's date and marks "today" in the strip, so both stay correct with full-page caching.
 - With "pass date" enabled, day links get `?event_date=YYYY-MM-DD`. On the target page `goto-date.js` moves the Pie Calendar view to that date.
 
 ## Block settings
@@ -28,6 +29,9 @@ The user interface is in Polish; code, identifiers and query parameters are in E
 | First day of week | `weekStartsOn` | `0` (Sunday), `1` = Monday |
 | Event counter color | `accentColor` | inherits text color |
 | Today background | `todayColor` | pale yellow |
+| Show today's events | `showToday` | `true` |
+| Max. events listed | `todayLimit` | `3` (1–10) |
+| Hide the list when today has no events | `hideTodayIfEmpty` | `false` |
 
 Text color, background, font size and spacing come from the theme and can be changed in the standard block panels.
 
@@ -36,7 +40,7 @@ The target page may be given as a full URL, a site-relative path (`/kalendarz/`)
 ## Shortcode
 
 ```
-[week_calendar url="/kalendarz/" title="Kalendarium" week_start="0" pass_date="1" accent="#1e3a5f" today="#fff8e1"]
+[week_calendar url="/kalendarz/" title="Kalendarium" week_start="0" pass_date="1" accent="#1e3a5f" today="#fff8e1" events="1" limit="3" hide_empty="0"]
 ```
 
 ## Installation
@@ -61,10 +65,11 @@ Do not use GitHub's "Download ZIP" button: that archive has a different folder n
 
 | File | Purpose |
 |---|---|
-| `week-calendar.php` | Registration, event query, cache, rendering |
+| `week-calendar.php` | Plugin header; loads `includes/core.php` |
+| `includes/core.php` | Registration, event query, cache, rendering |
 | `block.json` | Block metadata, attributes and supports |
 | `editor.js` | Block settings in the editor (no build step) |
-| `view.js` | Marks today's cell on the client |
+| `view.js` | Marks today's cell and shows today's event list on the client |
 | `goto-date.js` | Moves Pie Calendar to the date from `event_date` |
 | `style.css` | Styles for the front end and the editor |
 

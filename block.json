@@ -5,7 +5,7 @@
 	"title": "Kalendarium",
 	"category": "widgets",
 	"icon": "calendar-alt",
-	"description": "Bieżący tydzień z liczbą wydarzeń Pie Calendar na każdy dzień.",
+	"description": "Bieżący tydzień z liczbą wydarzeń Pie Calendar na każdy dzień i listą dzisiejszych wydarzeń.",
 	"keywords": [ "kalendarz", "wydarzenia", "tydzień" ],
 	"attributes": {
 		"title": { "type": "string", "default": "Kalendarium" },
@@ -13,7 +13,10 @@
 		"passDate": { "type": "boolean", "default": true },
 		"weekStartsOn": { "type": "number", "default": 0 },
 		"accentColor": { "type": "string", "default": "" },
-		"todayColor": { "type": "string", "default": "" }
+		"todayColor": { "type": "string", "default": "" },
+		"showToday": { "type": "boolean", "default": true },
+		"todayLimit": { "type": "number", "default": 3 },
+		"hideTodayIfEmpty": { "type": "boolean", "default": false }
 	},
 	"supports": {
 		"html": false,

@@ -50,6 +50,36 @@
 							},
 						} )
 					),
+					el(
+						components.PanelBody,
+						{ title: 'Wydarzenia dzisiaj', initialOpen: false },
+						el( components.ToggleControl, {
+							label: 'Pokazuj wydarzenia bieżącego dnia',
+							checked: attrs.showToday,
+							onChange: function ( value ) {
+								set( { showToday: value } );
+							},
+						} ),
+						attrs.showToday &&
+							el( components.RangeControl, {
+								label: 'Maksymalna liczba wydarzeń',
+								help: 'Gdy jest ich więcej, pod listą pojawia się link do kalendarza.',
+								value: attrs.todayLimit,
+								min: 1,
+								max: 10,
+								onChange: function ( value ) {
+									set( { todayLimit: value || 3 } );
+								},
+							} ),
+						attrs.showToday &&
+							el( components.ToggleControl, {
+								label: 'Ukryj sekcję, gdy dziś brak wydarzeń',
+								checked: attrs.hideTodayIfEmpty,
+								onChange: function ( value ) {
+									set( { hideTodayIfEmpty: value } );
+								},
+							} )
+					),
 					el( blockEditor.PanelColorSettings, {
 						title: 'Kolory kalendarium',
 						initialOpen: false,
