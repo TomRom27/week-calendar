@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1 – 2026-12-03
+
+- Never shows "+1 więcej": one event over the limit is listed instead; the link appears only from two events over the limit (with the default limit 3: up to 4 events listed, from 5 on 3 events plus "+N więcej").
+
 ## 1.1.0 – 2026-11-26
 
 - Today's events listed under the week strip: time range and title, linked to the post, sorted by start.

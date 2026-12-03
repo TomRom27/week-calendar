@@ -15,7 +15,7 @@ The user interface is in Polish; code, identifiers and query parameters are in E
 - Events are read directly from post meta written by Pie Calendar: `_piecal_is_event`, `_piecal_start_date`, `_piecal_end_date`. Only published posts of type `post` are considered. Recurring events (Pie Calendar Pro) are not supported.
 - An event is counted on every day it spans, from its start day to its end day.
 - Query results are cached in a transient and invalidated whenever a post or its Pie Calendar meta changes.
-- Under the strip, up to N of today's events are listed with their time (`7:00–7:45`) and title, linking to the post; with more events a "+N więcej" link leads to the target page for that day. All-day events show no time.
+- Under the strip, up to N of today's events are listed with their time (`7:00–7:45`) and title, linking to the post; with at least two events over N, only N are listed and a "+N więcej" link leads to the target page for that day (one event over N is simply listed, so "+1 więcej" never appears). All-day events show no time.
 - Lists for all seven days are rendered and hidden; `view.js` shows the one for the visitor's date and marks "today" in the strip, so both stay correct with full-page caching.
 - With "pass date" enabled, day links get `?event_date=YYYY-MM-DD`. On the target page `goto-date.js` moves the Pie Calendar view to that date.
 
@@ -52,11 +52,11 @@ Do not use GitHub's "Download ZIP" button: that archive has a different folder n
 ## Releasing
 
 1. Bump `Version` in the header of `week-calendar.php` (the only place) and add an entry to `CHANGELOG.md`.
-2. Commit, then tag: `git tag v1.0.3 && git push --tags`.
+2. Commit, then tag: `git tag v1.1.2 && git push --tags`.
 3. Build the package (files marked `export-ignore` in `.gitattributes` are left out):
 
    ```
-   git archive --format=zip --prefix=week-calendar/ -o week-calendar.zip v1.0.3
+   git archive --format=zip --prefix=week-calendar/ -o week-calendar.zip v1.1.2
    ```
 
 4. Create a GitHub Release for the tag and attach `week-calendar.zip`.

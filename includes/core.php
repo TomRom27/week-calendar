@@ -397,6 +397,8 @@ function wkcal_render_day_events( array $days, array $events, $today, array $set
 		$key        = $day->format( 'Y-m-d' );
 		$day_events = $events[ $key ]['events'];
 		$total      = count( $day_events );
+		// "+1 więcej" would take as much room as the event itself, so one extra event is listed instead.
+		$shown      = $total <= $limit + 1 ? $total : $limit;
 		if ( $total === 0 && $hide_empty ) {
 			continue;
 		}
@@ -408,7 +410,7 @@ function wkcal_render_day_events( array $days, array $events, $today, array $set
 			$html .= '<p class="wkcal__empty">Brak zaplanowanych wydarzeń.</p>';
 		} else {
 			$html .= '<ul class="wkcal__events">';
-			foreach ( array_slice( $day_events, 0, $limit ) as $event ) {
+			foreach ( array_slice( $day_events, 0, $shown ) as $event ) {
 				$html .= '<li class="wkcal__event"><a href="' . esc_url( $event['url'] ) . '">';
 				$html .= '<span class="wkcal__time">' . esc_html( $event['time'] ) . '</span>';
 				$html .= '<span class="wkcal__event-title">' . esc_html( $event['title'] ) . '</span>';
@@ -416,8 +418,8 @@ function wkcal_render_day_events( array $days, array $events, $today, array $set
 			}
 			$html .= '</ul>';
 
-			if ( $total > $limit ) {
-				$more = '+' . ( $total - $limit ) . ' więcej';
+			if ( $total > $shown ) {
+				$more = '+' . ( $total - $shown ) . ' więcej';
 				if ( $target_url !== '' ) {
 					$url   = $settings['pass_date'] ? add_query_arg( WKCAL_DATE_PARAM, $key, $target_url ) : $target_url;
 					$html .= '<a class="wkcal__more" href="' . esc_url( $url ) . '">' . esc_html( $more ) . ' — zobacz w kalendarzu ›</a>';

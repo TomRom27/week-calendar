@@ -3,7 +3,7 @@
  * Plugin Name:       Week Calendar
  * Description:       Blok „Kalendarium” – bieżący tydzień z liczbą wydarzeń Pie Calendar na każdy dzień i listą dzisiejszych wydarzeń.
  * Plugin URI:        https://github.com/TomRom27/week-calendar
- * Version:           1.1.0
+ * Version:           1.1.1
  * Requires at least: 5.9
  * Requires PHP:      7.4
  * Author:            TomRom27

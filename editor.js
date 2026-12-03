@@ -63,7 +63,7 @@
 						attrs.showToday &&
 							el( components.RangeControl, {
 								label: 'Maksymalna liczba wydarzeń',
-								help: 'Gdy jest ich więcej, pod listą pojawia się link do kalendarza.',
+								help: 'Jedno wydarzenie ponad limit jest jeszcze wyświetlane; przy co najmniej dwóch ponad limit pod listą pojawia się link „+N więcej”.',
 								value: attrs.todayLimit,
 								min: 1,
 								max: 10,
